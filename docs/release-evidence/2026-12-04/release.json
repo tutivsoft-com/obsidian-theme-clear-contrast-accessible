@@ -5,10 +5,62 @@
   "checks": "python -B -m unittest discover -s tests -v",
   "result": "Passed",
   "asset_sha256": {
-    "manifest.json": "32d53d67a5564c19fdf23ccd4851fddb455d8b606bfb173ada0ad7f3f3146273",
+    "manifest.json": "6b4bb5335f68c2e99843cb01f8e112691843a2c799c43175b5d82b299fbc550d",
     "theme.css": "73c6aef27c7c4372330a9929631bc8f295a3f21101976a5da67c38c0a55063c5"
   },
   "checked_at": "2026-12-04T17:26:36.593251+00:00",
   "community": "Publication pending",
-  "acceptance_scope": "Local stylesheet and source tests. Existing dated desktop evidence is retained. No new physical mobile or e-ink check."
+  "acceptance_scope": "Local stylesheet and source tests. Existing dated desktop evidence is retained. No new physical mobile or e-ink check.",
+  "preview": {
+    "kind": "theme",
+    "id": "clear-contrast-accessible",
+    "sha": "b08a1b760dd0439f461c169ea18c0ff29974cfad",
+    "ref": "b08a1b760dd0439f461c169ea18c0ff29974cfad",
+    "status": "Completed",
+    "observedAt": "2026-12-04T17:36:12.133Z",
+    "findings": []
+  },
+  "github_release_url": "https://github.com/tutivsoft-com/obsidian-theme-clear-contrast-accessible/releases/tag/3.8.2",
+  "public_tag": "3.8.2",
+  "public_candidate_commit": "b08a1b760dd0439f461c169ea18c0ff29974cfad",
+  "github_published_at": "2026-12-04T17:39:33Z",
+  "downloaded_asset_sha256": {
+    "manifest.json": "6b4bb5335f68c2e99843cb01f8e112691843a2c799c43175b5d82b299fbc550d",
+    "theme.css": "73c6aef27c7c4372330a9929631bc8f295a3f21101976a5da67c38c0a55063c5"
+  },
+  "downloaded_assets_verified": true,
+  "state": "Verified Obsidian Community Current release",
+  "asset_verified_at": "2026-12-04T17:39:40.486267+00:00",
+  "public_listing": {
+    "url": "https://community.obsidian.md/themes/clear-contrast-accessible",
+    "version": "3.8.2",
+    "observed_at": "2026-12-04T17:54:10.425Z",
+    "screenshot_loaded": true,
+    "screenshot_dimensions": [
+      512,
+      288
+    ],
+    "obsidian_handoff_link_present": true
+  },
+  "description_correction": {
+    "change": "Removed stale planning-only wording. Report Print also names the shipped print stylesheet.",
+    "public_readback_at": "2026-12-04T17:58:16.088Z"
+  },
+  "final_audit": {
+    "kind": "theme",
+    "id": "clear-contrast-accessible",
+    "version": "3.8.2",
+    "sha": "b08a1b760dd0439f461c169ea18c0ff29974cfad",
+    "status": "Completed",
+    "currentVersion": "3.8.2",
+    "observedAt": "2026-12-04T17:45:02.986Z",
+    "findings": [
+      "CSS text-decoration partial support at the scanner baseline 1.11.4"
+    ]
+  },
+  "finding_dispositions": {
+    "CSS text-decoration partial support at the scanner baseline 1.11.4": "The scanner reports a 1.11.4 baseline. This theme requires 1.15.1, and its local stylesheet and palette checks passed. Keep this compatibility warning visible."
+  },
+  "community_url": "https://community.obsidian.md/account/themes/clear-contrast-accessible",
+  "community_publication_confirmed": true
 }

@@ -25,3 +25,7 @@ Install the test dependency with `python -m pip install "tinycss2>=1.4,<2"` and 
 See the [Obsidian UI verification and screenshots](docs/ui-test/2026-11-24/README.md).
 
 See the [original design plan](PLAN.md). [MIT license](LICENSE).
+
+## Next source version
+
+Source version 3.8.3. Warning fixes and smoke checks use the next source [manifest](next-release/manifest.json) and [stylesheet](next-release/theme.css). The root installation files remain at published version 3.8.2. This next version is not published.

@@ -1,0 +1,12 @@
+test_callout_titles_contrast_with_tinted_backgrounds (test_theme.ThemeTests.test_callout_titles_contrast_with_tinted_backgrounds) ... ok
+test_keyboard_focus_contrasts_with_neutral_and_accent_controls (test_theme.ThemeTests.test_keyboard_focus_contrasts_with_neutral_and_accent_controls) ... ok
+test_links_are_underlined_in_reading_and_editing (test_theme.ThemeTests.test_links_are_underlined_in_reading_and_editing) ... ok
+test_manifest_matches_source_version (test_theme.ThemeTests.test_manifest_matches_source_version) ... ok
+test_prompt_input_and_keyboard_selection_have_visible_indicators (test_theme.ThemeTests.test_prompt_input_and_keyboard_selection_have_visible_indicators) ... ok
+test_text_is_readable_on_theme_surfaces (test_theme.ThemeTests.test_text_is_readable_on_theme_surfaces) ... ok
+test_unresolved_links_keep_full_contrast_with_a_distinct_underline (test_theme.ThemeTests.test_unresolved_links_keep_full_contrast_with_a_distinct_underline) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.020s
+
+OK

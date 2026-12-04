@@ -1,0 +1,12 @@
+{
+  "id": "clear-contrast-accessible",
+  "name": "Clear Contrast Accessible",
+  "version": "3.8.3",
+  "published_version": "3.8.2",
+  "published": false,
+  "tests": 7,
+  "command": "python -B -m unittest discover -s tests -v",
+  "warning_patterns": 0,
+  "result": "Passed",
+  "checked_at": "2026-12-04T18:25:25.673615+00:00"
+}

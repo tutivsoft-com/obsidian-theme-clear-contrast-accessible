@@ -7,6 +7,7 @@ import tinycss2
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SOURCE_ROOT = ROOT / "next-release"
 FOCUS_SCOPE = (".workspace-leaf-content", ".view-header", ".modal", ".is-popout-modal", ".menu")
 
 
@@ -33,7 +34,7 @@ def luminance(color):
 class ThemeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.css = (ROOT / "theme.css").read_text(encoding="utf-8")
+        cls.css = (SOURCE_ROOT / "theme.css").read_text(encoding="utf-8")
         cls.rules = {}
         for rule in tinycss2.parse_stylesheet(cls.css, skip_comments=True, skip_whitespace=True):
             if rule.type != "qualified-rule":
@@ -61,7 +62,7 @@ class ThemeTests(unittest.TestCase):
         )
 
     def test_manifest_matches_source_version(self):
-        manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+        manifest = json.loads((SOURCE_ROOT / "manifest.json").read_text(encoding="utf-8"))
         for key in ("version", "minAppVersion"):
             self.assertRegex(manifest[key], r"^\d+\.\d+\.\d+$")
         self.assertIn(f"/* {manifest['name']} {manifest['version']}. MIT. */", self.css)
@@ -110,7 +111,7 @@ class ThemeTests(unittest.TestCase):
     def test_links_are_underlined_in_reading_and_editing(self):
         for selector in (".markdown-rendered a", ".cm-hmd-internal-link", ".cm-link"):
             with self.subTest(selector=selector):
-                self.assertIn("underline", self.rules[selector]["text-decoration-line"].split())
+                self.assertIn("underline", self.rules[selector]["text-decoration"].split())
 
     def test_unresolved_links_keep_full_contrast_with_a_distinct_underline(self):
         links = self.rules["body"]

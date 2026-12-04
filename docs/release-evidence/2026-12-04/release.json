@@ -1,0 +1,14 @@
+{
+  "name": "Clear Contrast Accessible",
+  "version": "3.8.2",
+  "repository": "tutivsoft-com/obsidian-theme-clear-contrast-accessible",
+  "checks": "python -B -m unittest discover -s tests -v",
+  "result": "Passed",
+  "asset_sha256": {
+    "manifest.json": "32d53d67a5564c19fdf23ccd4851fddb455d8b606bfb173ada0ad7f3f3146273",
+    "theme.css": "73c6aef27c7c4372330a9929631bc8f295a3f21101976a5da67c38c0a55063c5"
+  },
+  "checked_at": "2026-12-04T17:26:36.593251+00:00",
+  "community": "Publication pending",
+  "acceptance_scope": "Local stylesheet and source tests. Existing dated desktop evidence is retained. No new physical mobile or e-ink check."
+}

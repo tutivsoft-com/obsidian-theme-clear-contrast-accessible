@@ -1,4 +1,4 @@
-/* Clear Contrast Accessible 3.8.3. MIT. */
+/* Clear Contrast Accessible 3.8.4. MIT. */
 
 body.theme-light {
   --background-primary: #ffffff;
@@ -122,10 +122,15 @@ input.prompt-input:focus-visible {
 }
 
 /* The inset focus ring needs to contrast with the button fill. */
+.workspace-leaf-content button.mod-warning:focus-visible,
 .workspace-leaf-content button.mod-cta:focus-visible,
+.view-header button.mod-warning:focus-visible,
 .view-header button.mod-cta:focus-visible,
+.modal button.mod-warning:focus-visible,
 .modal button.mod-cta:focus-visible,
+.is-popout-modal button.mod-warning:focus-visible,
 .is-popout-modal button.mod-cta:focus-visible,
+.menu button.mod-warning:focus-visible,
 .menu button.mod-cta:focus-visible {
   outline-color: var(--text-on-accent);
 }

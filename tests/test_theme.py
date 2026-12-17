@@ -104,9 +104,18 @@ class ThemeTests(unittest.TestCase):
                 for surface in ("--background-primary", "--background-secondary"):
                     with self.subTest(scope=scope, mode=mode, surface=surface):
                         self.assert_contrast(palette[neutral_token], palette[surface], 3)
-                for surface in ("--interactive-accent", "--interactive-accent-hover", "--color-red"):
+                for surface in ("--interactive-accent", "--interactive-accent-hover"):
                     with self.subTest(scope=scope, mode=mode, surface=surface):
                         self.assert_contrast(palette[accent_token], palette[surface], 3)
+
+    def test_warning_button_focus_contrasts_with_error_fill(self):
+        for scope in FOCUS_SCOPE:
+            rule = self.rules.get(f"{scope} button.mod-warning:focus-visible", {})
+            with self.subTest(scope=scope):
+                self.assertEqual(rule.get("outline-color"), "var(--text-on-accent)")
+        for mode, palette in self.palettes.items():
+            with self.subTest(mode=mode):
+                self.assert_contrast(palette["--text-on-accent"], palette["--color-red"], 3)
 
     def test_links_are_underlined_in_reading_and_editing(self):
         for selector in (".markdown-rendered a", ".cm-hmd-internal-link", ".cm-link"):

@@ -35,8 +35,13 @@ class ThemeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.css = (SOURCE_ROOT / "theme.css").read_text(encoding="utf-8")
-        cls.rules = {}
-        for rule in tinycss2.parse_stylesheet(cls.css, skip_comments=True, skip_whitespace=True):
+        cls.rules = cls.parse_rules(cls.css)
+        cls.palettes = {mode: cls.rules[f"body.theme-{mode}"] for mode in ("light", "dark")}
+
+    @staticmethod
+    def parse_rules(css):
+        rules = {}
+        for rule in tinycss2.parse_stylesheet(css, skip_comments=True, skip_whitespace=True):
             if rule.type != "qualified-rule":
                 raise AssertionError(f"Unexpected stylesheet rule: {rule}")
             declarations = tinycss2.parse_blocks_contents(
@@ -48,11 +53,22 @@ class ThemeTests(unittest.TestCase):
             # All selector lists in this stylesheet use top-level commas.
             selectors = tinycss2.serialize(rule.prelude).strip().split(",")
             for selector in selectors:
-                cls.rules.setdefault(selector.strip(), {}).update(
+                rules.setdefault(selector.strip(), {}).update(
                     (declaration.name, tinycss2.serialize(declaration.value).strip())
                     for declaration in declarations
                 )
-        cls.palettes = {mode: cls.rules[f"body.theme-{mode}"] for mode in ("light", "dark")}
+        return rules
+
+    def test_icons_are_visible_in_installed_and_upcoming_themes(self):
+        installed = (ROOT / "theme.css").read_text(encoding="utf-8")
+        for folder, rules in ((ROOT, self.parse_rules(installed)), (SOURCE_ROOT, self.rules)):
+            for mode in ("light", "dark"):
+                palette = rules[f"body.theme-{mode}"]
+                for surface in ("primary", "secondary", "modifier-hover", "modifier-active-hover"):
+                    with self.subTest(folder=folder.name, mode=mode, surface=surface):
+                        opacity = "--icon-opacity-hover" if surface.endswith("hover") else "--icon-opacity"
+                        self.assertEqual(rules["body"][opacity], "1")
+                        self.assert_contrast(palette["--icon-color"], palette[f"--background-{surface}"], 3)
 
     def assert_contrast(self, foreground, background, minimum):
         dimmer, brighter = sorted((luminance(foreground), luminance(background)))
